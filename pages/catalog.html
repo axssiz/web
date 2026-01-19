@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: #fafafa;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      header {
+        background: white;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #d97706;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #222;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #d97706;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .hero-section {
+        text-align: center;
+        padding: 3rem 0;
+        background: white;
+        border-bottom: 1px solid #eee;
+      }
+
+      .hero-section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .filters {
+        background: white;
+        padding: 2rem;
+        margin: 2rem 0;
+        border-radius: 3px;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.75rem 1.5rem;
+        border: 1px solid #d97706;
+        background: white;
+        color: #d97706;
+        border-radius: 3px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: #d97706;
+        color: white;
+      }
+
+      .properties {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+      }
+
+      .property-card {
+        background: white;
+        border-radius: 3px;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        border-left: 3px solid #d97706;
+      }
+
+      .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .property-image {
+        width: 100%;
+        height: 250px;
+        background: #e5e7eb;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+      }
+
+      .property-info {
+        padding: 1.5rem;
+      }
+
+      .property-type {
+        color: #d97706;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+      }
+
+      .property-address {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-size: 1.05rem;
+      }
+
+      .property-details {
+        display: flex;
+        gap: 1rem;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .detail {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .property-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #d97706;
+        margin: 1rem 0;
+      }
+
+      .property-description {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+
+      .property-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: #d97706;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.85rem;
+        transition: background 0.3s;
+      }
+
+      .property-btn:hover {
+        background: #b8860b;
+      }
+
+      .pagination {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin: 3rem 0;
+      }
+
+      .pagination a,
+      .pagination span {
+        padding: 0.75rem 1rem;
+        border: 1px solid #eee;
+        border-radius: 3px;
+        text-decoration: none;
+        color: #222;
+        transition: all 0.3s;
+      }
+
+      .pagination a:hover {
+        border-color: #d97706;
+        color: #d97706;
+      }
+
+      .pagination .active {
+        background: #d97706;
+        color: white;
+        border-color: #d97706;
+      }
+
+      footer {
+        background: white;
+        border-top: 1px solid #eee;
+        padding: 3rem 0;
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      footer h4 {
+        margin-bottom: 1rem;
+        color: #222;
+      }
+
+      footer p {
+        color: #666;
+        font-size: 0.9rem;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .hero-section h1 {
+          font-size: 1.8rem;
+        }
+
+        .filters {
+          flex-direction: column;
+        }
+
+        .filter-btn {
+          width: 100%;
+        }
+
+        .properties {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">Sultan</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <h1>Каталог объектов</h1>
+          <p>Найдите идеальное жилье для вашей семьи</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="filters">
+          <button class="filter-btn active">Все</button>
+          <button class="filter-btn">Квартиры</button>
+          <button class="filter-btn">Виллы</button>
+          <button class="filter-btn">Пентхаусы</button>
+        </div>
+
+        <div class="properties">
+          <div class="property-card">
+            <div class="property-image">🏠</div>
+            <div class="property-info">
+              <div class="property-type">Квартира</div>
+              <div class="property-address">Центральный район, ул. Мира</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 3 комнаты</div>
+                <div class="detail">📐 85 м²</div>
+              </div>
+              <div class="property-price">45,000,000 ₽</div>
+              <div class="property-description">
+                Современная трехкомнатная квартира в престижном районе с
+                отличным видом.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🏡</div>
+            <div class="property-info">
+              <div class="property-type">Вилла</div>
+              <div class="property-address">Загородное поселение</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 5 комнат</div>
+                <div class="detail">📐 250 м²</div>
+              </div>
+              <div class="property-price">120,000,000 ₽</div>
+              <div class="property-description">
+                Роскошная вилла с бассейном и гаражом на участке 1 гектар.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🏢</div>
+            <div class="property-info">
+              <div class="property-type">Пентхаус</div>
+              <div class="property-address">Деловой центр города</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 4 комнаты</div>
+                <div class="detail">📐 200 м²</div>
+              </div>
+              <div class="property-price">95,000,000 ₽</div>
+              <div class="property-description">
+                Премиум пентхаус на последнем этаже с панорамным видом на город.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🏘️</div>
+            <div class="property-info">
+              <div class="property-type">Квартира</div>
+              <div class="property-address">Новый микрорайон</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 2 комнаты</div>
+                <div class="detail">📐 65 м²</div>
+              </div>
+              <div class="property-price">28,000,000 ₽</div>
+              <div class="property-description">
+                Уютная двухкомнатная квартира в новом доме с отличной
+                инфраструктурой.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🏛️</div>
+            <div class="property-info">
+              <div class="property-type">Вилла</div>
+              <div class="property-address">Элитный район</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 6 комнат</div>
+                <div class="detail">📐 320 м²</div>
+              </div>
+              <div class="property-price">180,000,000 ₽</div>
+              <div class="property-description">
+                Исключительная вилла с историческим значением и современными
+                удобствами.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🌆</div>
+            <div class="property-info">
+              <div class="property-type">Квартира</div>
+              <div class="property-address">Река-сайд, панорамный вид</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 3 комнаты</div>
+                <div class="detail">📐 110 м²</div>
+              </div>
+              <div class="property-price">62,000,000 ₽</div>
+              <div class="property-description">
+                Современная квартира с видом на реку и весь город из панорамных
+                окон.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🏗️</div>
+            <div class="property-info">
+              <div class="property-type">Пентхаус</div>
+              <div class="property-address">Архитектурный центр</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 3 комнаты</div>
+                <div class="detail">📐 180 м²</div>
+              </div>
+              <div class="property-price">85,000,000 ₽</div>
+              <div class="property-description">
+                Современный пентхаус с авторским дизайном и высокими потолками.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">🌳</div>
+            <div class="property-info">
+              <div class="property-type">Вилла</div>
+              <div class="property-address">Лесной район</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 4 комнаты</div>
+                <div class="detail">📐 290 м²</div>
+              </div>
+              <div class="property-price">145,000,000 ₽</div>
+              <div class="property-description">
+                Уединенная вилла в лесу с собственным озером и причалом.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <div class="property-image">✨</div>
+            <div class="property-info">
+              <div class="property-type">Пентхаус</div>
+              <div class="property-address">Премиум класс</div>
+              <div class="property-details">
+                <div class="detail">🛏️ 5 комнат</div>
+                <div class="detail">📐 300 м²</div>
+              </div>
+              <div class="property-price">250,000,000 ₽</div>
+              <div class="property-description">
+                Самый роскошный пентхаус с частной террасой и spa-центром.
+              </div>
+              <button class="property-btn">Подробнее</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <span class="active">1</span>
+          <a href="#">2</a>
+          <a href="#">3</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="container">
+      <div class="footer-content">
+        <div>
+          <h4>Sultan</h4>
+          <p>
+            Ваш надежный партнер в мире недвижимости. Мы помогаем найти дом
+            вашей мечты.
+          </p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <p>
+            <a href="index.html" style="color: #d97706; text-decoration: none"
+              >Главная</a
+            >
+          </p>
+          <p>
+            <a href="about.html" style="color: #d97706; text-decoration: none"
+              >О нас</a
+            >
+          </p>
+          <p>
+            <a
+              href="contacts.html"
+              style="color: #d97706; text-decoration: none"
+              >Контакты</a
+            >
+          </p>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <p>+7 (999) 123-45-67</p>
+          <p>info@sultan.ru</p>
+          <p>Москва, ул. Примерная 123</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
